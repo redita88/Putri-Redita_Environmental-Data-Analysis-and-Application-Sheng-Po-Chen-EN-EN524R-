@@ -1,3 +1,197 @@
+# Surface Ozone and Meteorological Factors in Pingzhen, Taiwan
+
+## 1. Project Overview
+
+This project investigates the relationships between surface ozone (O₃), air temperature, and relative humidity at Pingzhen Monitoring Station, Taiwan, in 2026.
+
+The analysis focuses on hourly ozone concentrations, 8-hour rolling averages, daily maximum 8-hour average (MDA8), and seasonal differences in ozone–meteorology relationships.
+
+## 2. Research Question
+
+How do the relationships between air temperature, relative humidity, and surface ozone concentrations vary across selected months representing spring, summer, and fall at Pingzhen Monitoring Station in 2026?
+
+## 3. Data Description
+
+- Data source: Taiwan Ministry of Environment (MOENV)
+- Monitoring station: Pingzhen
+- Station ID: 20
+- Study year: 2026
+- Temporal resolution: Hourly
+
+### Study Period
+
+| Season | Month | Expected Observations | Valid Observations |
+|---|---|---:|---:|
+| Spring | April | 720 | 717 |
+| Summer | August | 744 | 737 |
+| Fall | October | 744 | 736 |
+| Total | | 2,208 | 2,190 |
+
+### Variables
+
+| Variable | Description | Unit |
+|---|---|---|
+| O3 | Surface ozone concentration | ppb |
+| AMB_TEMP | Ambient air temperature | °C |
+| RH | Relative humidity | % |
+
+## 4. Methodology
+
+### 4.1 Data Acquisition and Preprocessing
+
+- Retrieve hourly air quality data through the MOENV API.
+- Convert raw data into a structured hourly dataset.
+- Standardize timestamps and numerical values.
+- Identify and remove duplicate records.
+- Identify missing and invalid observations.
+
+### 4.2 Data Quality Assessment
+
+Data quality was assessed by examining missing values, duplicate records, hourly completeness, and the availability of boundary data required for rolling average calculations.
+
+### 4.3 Eight-Hour Rolling Average and MDA8
+
+Two completeness criteria were compared:
+
+- 75% completeness: At least 6 valid hourly observations.
+- 100% completeness: All 8 hourly observations must be valid.
+
+The strict 100% completeness criterion was selected for the final analysis.
+
+Daily MDA8 was calculated as the maximum valid 8-hour rolling average within each day, using a study-specific minimum requirement of 18 valid rolling windows per day.
+
+### 4.4 Statistical Analysis
+
+The relationships between ozone and meteorological variables were evaluated using:
+
+- Pearson correlation coefficient (r)
+- Spearman rank correlation coefficient
+- Coefficient of determination (R²)
+- Simple linear regression
+- Scatter plot visualization
+
+### 4.5 Seasonal Comparison
+
+Hourly ozone–meteorology relationships were compared across April, August, and October to investigate differences among the selected months representing spring, summer, and fall.
+
+## 5. Results and Major Findings
+
+### 5.1 Seasonal Correlation Results
+
+| Season | Temperature (r) | Temperature (R²) | RH (r) | RH (R²) |
+|---|---:|---:|---:|---:|
+| Spring | 0.114 | 0.013 | -0.418 | 0.175 |
+| Summer | 0.634 | 0.401 | -0.513 | 0.264 |
+| Fall | 0.217 | 0.047 | -0.496 | 0.246 |
+
+### 5.2 Scientific Interpretation
+
+Temperature showed a positive correlation with hourly ozone concentrations across all three selected months.
+
+The strongest relationship was observed in August (r = 0.634), when temperature alone explained approximately 40.1% of hourly ozone variability through simple linear regression.
+
+In contrast, temperature showed relatively weak relationships with ozone in April and October.
+
+Relative humidity consistently exhibited a negative correlation with ozone concentrations across all three months. Higher relative humidity was generally associated with lower ozone concentrations.
+
+These relationships may reflect differences in solar radiation, cloud cover, and atmospheric photochemical conditions. However, these mechanisms cannot be directly confirmed using the current dataset.
+
+Overall, temperature exhibited a stronger linear association with ozone during summer, while relative humidity showed more consistent negative associations across the selected months.
+
+## 6. Visualization
+
+The project includes the following visualizations:
+
+- Hourly ozone versus temperature and relative humidity.
+- Eight-hour rolling average scatter plots.
+- Daily MDA8 scatter plots.
+- Combined temperature and relative humidity visualization.
+- Seasonal comparison of hourly ozone and meteorological factors.
+
+### Seasonal Comparison
+
+![Seasonal Comparison](figures/Fig_Seasonal_Hourly_Ozone.png)
+
+## 7. Research Limitations
+
+- Only one selected month represents each season.
+- Winter conditions were not included.
+- Missing observations may affect rolling average and MDA8 calculations.
+- Solar radiation, wind speed, NOx, and VOC concentrations were not included.
+- Temperature and relative humidity may be correlated with each other.
+- Temporal autocorrelation may affect statistical inference.
+- Correlation does not establish causation.
+
+## 8. Future Research
+
+The next stage of this project will explore tree-based machine learning methods to investigate nonlinear relationships between meteorological variables and surface ozone concentrations.
+
+Potential methods include:
+
+- Decision Tree Regression
+- Random Forest Regression
+- Feature importance analysis
+- Time-series cross-validation
+- Model performance evaluation
+
+Machine learning analysis is currently planned and has not been finalized.
+
+## 9. Research Progress
+
+### Revised Week 11
+
+- [x] Data acquisition
+- [x] Data preprocessing
+- [x] Data quality assessment
+- [x] Hourly ozone analysis
+- [x] Eight-hour completeness comparison
+- [x] Daily MDA8 calculation
+- [x] Seasonal hourly comparison
+- [x] Pearson correlation analysis
+- [x] Scientific interpretation
+- [x] Research limitations
+
+### Next Stage
+
+- [ ] Machine learning dataset preparation
+- [ ] Tree-based model development
+- [ ] Model validation and evaluation
+- [ ] Feature importance analysis
+- [ ] Final scientific interpretation
+
+## 10. Software and Libraries
+
+- Python
+- Jupyter Notebook
+- Pandas
+- NumPy
+- Matplotlib
+- SciPy
+- Requests
+
+## 11. Reproducibility
+
+1. Clone or download this repository.
+2. Install the required Python libraries.
+3. Open the Jupyter Notebook.
+4. Provide a valid MOENV API key if data retrieval is required.
+5. Run the notebook cells sequentially to reproduce the analysis.
+
+API keys and other sensitive credentials are not included in this repository.
+
+## 12. Data Source
+
+Taiwan Ministry of Environment (MOENV)
+
+https://data.moenv.gov.tw/
+
+## 13. Author
+
+- Student ID: 11570018
+- Department of Environmental Engineering
+- Chung Yuan Christian University (CYCU)
+- Course: Environmental Data Analysis
+- Year: 2026
 ## W6 — Environmental Statistics
 
 **Notebook:** `notebooks/05_statistics.ipynb`
